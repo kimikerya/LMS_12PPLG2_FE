@@ -9,6 +9,9 @@ export async function GET(request: Request) {
   try {
     const response = await fetch(new URL(`/api/teacher-exports/grades?${params}`, process.env.BACKEND_URL ?? "http://127.0.0.1:8080"), { headers: { Authorization: `Bearer ${session.token}` }, cache: "no-store", signal: AbortSignal.timeout(60_000) });
     if (!response.ok) return Response.json({ error: "Rekap belum dapat diekspor. Periksa filter lalu coba kembali." }, { status: response.status });
-    return new Response(response.body, { headers: { "Content-Type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "Content-Disposition": "attachment; filename=rekap-nilai-guru.xlsx", "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff" } });
+    const headers = new Headers({ "Content-Type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff" });
+    const disposition = response.headers.get("Content-Disposition");
+    if (disposition) headers.set("Content-Disposition", disposition);
+    return new Response(response.body, { headers });
   } catch { return Response.json({ error: "Layanan ekspor belum tersedia." }, { status: 503 }); }
 }

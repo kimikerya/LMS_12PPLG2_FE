@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Brand } from "./brand";
 import { Icon } from "./icon";
+import { ThemeToggle } from "./theme-toggle";
 import { navigation } from "@/config/navigation";
 import { logout } from "@/modules/auth/actions";
 import { roleLabels, type Identity } from "@/modules/auth/types";
@@ -32,7 +33,7 @@ export function PortalShell({ identity, fullName, children }: { identity: Identi
         <form autoComplete="off" action={logout}><button title="Keluar dari akun" aria-label="Keluar dari akun" className="icon-button"><Icon name="logout" /></button></form>
       </div></div>
     </aside>
-    <div className="portal-body"><header className="topbar"><div className="topbar-title"><button className="menu-toggle icon-button" onClick={() => setOpen(!open)} aria-label="Buka navigasi" aria-expanded={open} aria-controls="sidebar">☰</button><span>Portal {roleLabels[identity.role]}<span className="breadcrumb-divider">/</span><strong>{title}</strong></span></div></header>
+    <div className="portal-body"><header className="topbar"><div className="topbar-title"><button className="menu-toggle icon-button" onClick={() => setOpen(!open)} aria-label="Buka navigasi" aria-expanded={open} aria-controls="sidebar">☰</button><span>Portal {roleLabels[identity.role]}<span className="breadcrumb-divider">/</span><strong>{title}</strong></span></div><ThemeToggle /></header>
     <main id="main-content" className="main-content">{children}</main>
     <footer className="portal-footer"><span>SMK Citra Negara</span><span>Education Management System</span></footer></div>
   </div>;

@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Brand } from "@/components/brand";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { Button, ButtonLink } from "@/components/ui/button";
 
 export function LandingHeader() {
@@ -16,5 +17,6 @@ export function LandingHeader() {
       <a href="#bantuan" onClick={() => setOpen(false)}>Bantuan</a>
     </nav>
     <ButtonLink href="/login" variant="primary" className="landing-header-login">Masuk portal <span aria-hidden="true">↗</span></ButtonLink>
+    <ThemeToggle />
   </header>;
 }

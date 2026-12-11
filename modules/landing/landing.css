@@ -1,7 +1,7 @@
 /* Landing page: scoped rules share the Citra Modern tokens and controls. */
 .landing { background: var(--background); color: var(--text-primary); }
 html:has(.landing) { scroll-behavior: smooth; }
-.landing-header-shell { position: fixed; inset: 0 0 auto; z-index: 60; background: rgb(247 249 252 / 94%); border-bottom: 1px solid var(--border); box-shadow: 0 8px 24px rgb(15 23 42 / 6%); backdrop-filter: blur(14px); }
+.landing-header-shell { position: fixed; inset: 0 0 auto; z-index: 60; background: color-mix(in srgb, var(--surface) 94%, transparent); border-bottom: 1px solid var(--border); box-shadow: 0 8px 24px rgb(15 23 42 / 6%); backdrop-filter: blur(14px); }
 .landing-main { padding-top: 80px; }
 .landing-container { width: min(1200px, calc(100% - 80px)); margin-inline: auto; }
 .landing [id] { scroll-margin-top: 104px; }
@@ -17,6 +17,7 @@ html:has(.landing) { scroll-behavior: smooth; }
 .landing-header nav { display: flex; align-items: center; gap: 28px; margin-left: auto; }
 .landing-header nav a { font-size: 12px; color: var(--text-secondary); font-weight: 600; padding: 8px 0; }
 .landing-header nav a:hover { color: var(--link); }
+.landing .theme-toggle { flex-shrink: 0; }
 .landing .landing-menu-toggle { display: none; }
 .landing .button { min-height: 44px; padding: 12px 20px; font-size: 14px; }
 .landing .landing-header-login { min-height: 40px; padding: 8px 16px; font-size: 12px; }
@@ -30,7 +31,7 @@ html:has(.landing) { scroll-behavior: smooth; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .hero-actions .button span, .cta-inner .button span { font-size: 20px; line-height: 1; }
 .hero-visual { position: relative; padding: 0 0 0 16px; }
-.hero-image-wrap { position: relative; height: 420px; border-radius: 88px 16px 16px 16px; overflow: hidden; background: var(--secondary); }
+.hero-image-wrap { position: relative; height: 420px; border-radius: 16px; overflow: hidden; background: var(--secondary); }
 .campus-photo { object-fit: cover; object-position: 51% center; }
 .landing-audience { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 24px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
 .landing-audience > span { color: var(--text-muted); font-size: 10px; font-weight: 600; letter-spacing: 1.3px; }
@@ -72,7 +73,7 @@ html:has(.landing) { scroll-behavior: smooth; }
 .cta-inner .landing-kicker { color: var(--text-primary); }
 .cta-inner h2 { font-size: 36px; margin-bottom: 16px; }
 .cta-inner p { font-size: 14px; max-width: 460px; margin-bottom: 0; color: var(--text-primary); line-height: 1.8; }
-.cta-inner .button { flex-shrink: 0; position: relative; z-index: 1; color: var(--text-primary); }
+.cta-inner .button { flex-shrink: 0; position: relative; z-index: 1; }
 .landing-help { display: grid; grid-template-columns: 1fr 1.25fr; gap: 88px; padding-block: 88px; }
 .help-contact { margin-top: 32px; padding: 20px; background: var(--secondary); border-radius: var(--radius-lg); max-width: 360px; }
 .help-contact strong { font-size: 14px; }
@@ -107,8 +108,9 @@ html:has(.landing) { scroll-behavior: smooth; }
 }
 @media (max-width: 800px) {
   .landing-main { padding-top: 112px; }
-  .landing-header { flex-wrap: wrap; gap: 16px; }
-  .landing .landing-menu-toggle { display: inline-flex; margin-left: auto; min-height: 40px; padding: 8px 12px; }
+  .landing-header { flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
+  .landing-brand { margin-right: auto; }
+  .landing .landing-menu-toggle { display: inline-flex; min-height: 40px; padding: 8px 12px; }
   .landing-header nav { display: none; order: 4; width: 100%; margin: 0; }
   .landing-header nav.open { display: flex; flex-wrap: wrap; padding-bottom: 8px; animation: landing-menu-in 260ms ease-out both; }
   .landing-hero { grid-template-columns: 1fr; padding-top: 48px; padding-bottom: 48px; gap: 48px; }
@@ -137,12 +139,13 @@ html:has(.landing) { scroll-behavior: smooth; }
   .school-logo { width: 42px; height: 38px; }
   .landing .landing-header-login { font-size: 11px; padding: 8px 10px; }
   .landing .landing-header-login span { display: none; }
+  .landing .theme-toggle { min-width: 36px; }
   .landing .landing-menu-toggle { font-size: 11px; padding: 8px; }
   .landing-header nav { gap: 24px; }
   .landing h1 { font-size: 35px; letter-spacing: -1.4px; }
   .landing h2 { font-size: 28px; }
   .hero-description { font-size: 14px; }
-  .hero-image-wrap { height: 290px; border-top-left-radius: 64px; }
+  .hero-image-wrap { height: 290px; }
   .hero-visual::before { border-top-left-radius: 76px; }
   .landing-audience p { gap: 12px; font-size: 11px; }
   .landing-audience i { display: none; }

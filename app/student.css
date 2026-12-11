@@ -1,9 +1,10 @@
 /* Student page compositions use the portal's shared tokens and controls. */
 .student-workspace { min-width:0; }
-.student-class-context { margin-bottom:28px; background:linear-gradient(120deg,#fff 55%,#edf4ff); }
+.student-class-context { margin-bottom:28px; background:var(--surface); }
 .student-class-context .student-class-identity { margin-bottom:24px; }
 .student-class-context .student-class-identity>div { flex:1; min-width:0; }
 .student-class-context .student-class-identity>.badge { flex-shrink:0; }
+.student-class-context .student-class-avatar { background:var(--primary-soft); color:var(--link); }
 .student-class-context h1,.student-class-header h1 { overflow-wrap:anywhere; }
 .student-class-context .class-facts { padding-top:20px; border-top:1px solid var(--border); }
 .student-class-context .field { margin-top:20px; max-width:360px; }
@@ -21,11 +22,12 @@
 .student-workspace .back-link { margin-bottom:20px; }
 .student-columns { display:grid; grid-template-columns:minmax(0,2fr) minmax(280px,1fr); gap:24px; align-items:start; }
 .student-columns>*,.student-profile-grid>* { min-width:0; }
-.student-welcome { background:var(--primary); border-radius:14px; padding:30px 32px; color:var(--text-primary); display:flex; align-items:center; justify-content:space-between; gap:24px; margin-bottom:28px; }
+.student-welcome { background:var(--primary); border-radius:14px; padding:30px 32px; color:var(--primary-contrast); display:flex; align-items:center; justify-content:space-between; gap:24px; margin-bottom:28px; }
 .student-welcome h2 { font-size:23px; margin:10px 0; letter-spacing:-.5px; }
 .student-welcome p { margin-bottom:18px; }
 .student-welcome-stats { display:flex; gap:14px; }
-.student-welcome-stats a { padding:18px 12px; text-align:center; background:rgba(255,255,255,.82); border:1px solid rgba(255,255,255,.45); border-radius:12px; min-width:104px; }
+.student-welcome-stats a { padding:18px 12px; text-align:center; background:var(--surface); color:var(--text-primary); border:1px solid var(--border); border-radius:12px; min-width:104px; transition:background .15s ease-out,border-color .15s ease-out,transform .15s ease-out; }
+.student-welcome-stats a:hover { background:var(--surface-raised); border-color:var(--primary-contrast); transform:translateY(-2px); }
 .student-welcome-stats strong { display:block; font-size:28px; margin-bottom:8px; }
 .student-welcome-stats span { font-size:11px; font-weight:500; }
 .student-dashboard-row { display:flex; align-items:center; gap:16px; padding:20px 0; border-bottom:1px solid var(--border); }
